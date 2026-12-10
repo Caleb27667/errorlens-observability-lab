@@ -1,0 +1,17 @@
+{
+  "name": "errorlens-observability-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript analysis tools for synthetic observability events",
+  "scripts": {
+    "analyze": "tsx typescript/src/cli.ts",
+    "test": "node --import tsx --test typescript/test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "type": "module"
+}

@@ -1,6 +1,6 @@
 # ErrorLens: Product Analytics for Production Errors
 
-A small, runnable observability and product analytics project built with Python and SQLite. It uses a fully synthetic dataset to show how a product manager can move from raw exception events to questions about user impact, release quality, and customer experience.
+A small, runnable observability and product analytics project with Python/SQLite and TypeScript implementations. It uses a fully synthetic dataset to show how a product manager can move from raw exception events to questions about user impact, release quality, and customer experience.
 
 > **Data integrity:** Every event, user, session, release, and error in this project is fictional. The dataset is generated for this portfolio exercise and does not represent PostHog, Sentry, LogRocket, Buildkite, or any real customer environment.
 
@@ -21,17 +21,25 @@ ErrorLens demonstrates five questions:
 - `sql/schema.sql` — a simple event table and indexes.
 - `sql/analysis.sql` — reusable SQL for release, route, daily trend, and resolution analysis.
 - `src/analyze.py` — loads the CSV into SQLite and prints a small release analysis.
+- `typescript/src/` — typed CSV ingestion, release summaries, checkout regression detection, and a command-line report.
+- `typescript/test/` — automated tests for the TypeScript analysis.
+- `typescript/README.md` — TypeScript setup and usage.
 - `tests/test_analyze.py` — tests dataset loading and core queries.
 - `docs/product-review.md` — an example product review using the synthetic data.
 - `docs/posthog-vs-sentry-teardown.md` — an independent teardown of the two products' error-investigation workflows.
 
 ## Run it
 
-Requires Python 3.10+; no external packages or API keys are needed.
+Python requires 3.10+; the Python workflow has no external packages or API keys. The TypeScript workflow requires Node.js 20+ and npm.
 
 ```bash
 python -m src.analyze
 python -m unittest discover -s tests -v
+
+npm install
+npm run typecheck
+npm test
+npm run analyze
 ```
 
 The script creates `errorlens.db` in the project root. The database is generated locally and is not committed.
@@ -49,7 +57,7 @@ A high-volume issue affecting one internal test account may be less important th
 
 ## Limitations
 
-This is an analytical exercise, not a production error-tracking SDK or a full observability platform. It does not capture real application exceptions, process stack traces, or calculate a statistically valid error rate because the dataset does not include total sessions or page views as a denominator. A production version would add exposure events, deployment metadata, issue fingerprints, ownership, and time-to-resolution.
+This is a portfolio exercise, not a production error-tracking SDK or a full observability platform. It now includes a TypeScript implementation to demonstrate application-level coding as well as the Python/SQLite analysis. It does not capture real application exceptions, process stack traces, or calculate a statistically valid error rate because the dataset does not include total sessions or page views as a denominator. A production version would add exposure events, deployment metadata, issue fingerprints, ownership, and time-to-resolution.
 
 ## Next steps
 
